@@ -18,7 +18,6 @@ public class EmployeeListPage {
             "(//label[contains(.,'Employee Id')]/ancestor::div[contains(@class,'oxd-input-group')]//input)[1]");
     private final By searchButton = By.xpath("//button[@type='submit' and normalize-space()='Search']");
     private final By tableRows = By.cssSelector(".oxd-table-body .oxd-table-card");
-    private final By firstRowCell = By.cssSelector(".oxd-table-body .oxd-table-card .oxd-table-cell");
     private final By loader = By.cssSelector("div.oxd-form-loader");
 
     public void enterEmployeeIdForSearch(String employeeId) {
@@ -51,20 +50,11 @@ public class EmployeeListPage {
         return false;
     }
 
-    public void openFirstResultProfile() {
-        waitForResults();
-        List<WebElement> cells = driver.findElements(firstRowCell);
-        if (!cells.isEmpty()) {
-            cells.get(0).click();
-        }
-    }
-
     private void waitForResults() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         try {
             wait.until(ExpectedConditions.invisibilityOfElementLocated(loader));
         } catch (Exception ignored) {
         }
-        wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(tableRows));
     }
 }

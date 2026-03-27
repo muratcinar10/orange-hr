@@ -38,42 +38,9 @@ public class LoginPage {
 
     public void open() {
         driver.get(LOGIN_URL);
-        dismissBlockingPopupIfPresent();
+        handlePasswordPopupIfPresent();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         wait.until(ExpectedConditions.visibilityOfElementLocated(usernameInput));
-    }
-
-    private void dismissBlockingPopupIfPresent() {
-        WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(2));
-        try {
-            shortWait.until(ExpectedConditions.or(
-                    ExpectedConditions.visibilityOfElementLocated(usernameInput),
-                    ExpectedConditions.presenceOfElementLocated(By.xpath("//*[contains(.,'Şifrenizi değiştirin')]")),
-                    ExpectedConditions.presenceOfElementLocated(By.xpath("//button[contains(.,'Not now') or contains(.,'Şimdi değil')]"))
-            ));
-        } catch (Exception ignored) {
-            // Continue with best-effort close actions below.
-        }
-
-        if (!driver.findElements(usernameInput).isEmpty()) {
-            return;
-        }
-
-        for (WebElement button : driver.findElements(By.xpath(
-                "//button[contains(.,'Not now') or contains(.,'Şimdi değil') or contains(.,'Kapat') or @aria-label='Close']"))) {
-            try {
-                if (button.isDisplayed()) {
-                    button.click();
-                    break;
-                }
-            } catch (Exception ignored) {
-            }
-        }
-
-        try {
-            driver.switchTo().activeElement().sendKeys(Keys.ESCAPE);
-        } catch (Exception ignored) {
-        }
     }
 
     public void clearUsername() {

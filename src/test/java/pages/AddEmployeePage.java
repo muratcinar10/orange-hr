@@ -3,6 +3,7 @@ package pages;
 import base.DriverFactory;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -45,6 +46,8 @@ public class AddEmployeePage {
     public void enterEmployeeId(String employeeId) {
         WebElement el = driver.findElement(employeeIdInput);
         el.click();
+        el.sendKeys(Keys.chord(Keys.COMMAND, "a"));
+        el.sendKeys(Keys.BACK_SPACE);
         el.clear();
         el.sendKeys(employeeId);
     }

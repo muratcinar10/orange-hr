@@ -1,6 +1,5 @@
 package stepdefinitions;
 
-import base.DriverFactory;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import io.cucumber.java.en.Given;
@@ -112,13 +111,8 @@ public class LoginSteps {
 
     @When("user goes to PIM and opens Add Employee page")
     public void user_goes_to_pim_and_opens_add_employee_page() {
-        try {
-            pimPage.openPimMenu();
-            pimPage.openAddEmployee();
-        } catch (Exception e) {
-            DriverFactory.getDriver().get("https://opensource-demo.orangehrmlive.com/web/index.php/pim/addEmployee");
-            scenario.log("I could not open Add Employee from the left menu, so I navigated directly to the Add Employee page URL.");
-        }
+        pimPage.openPimMenu();
+        pimPage.openAddEmployee();
     }
 
     @When("user generates random employee first and last names")
